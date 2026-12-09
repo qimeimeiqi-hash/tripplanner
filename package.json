@@ -1,11 +1,15 @@
 {
   "name": "tripplanner",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "author": "qimeimeiqi",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:offline": "tsc -b && vite build --mode offline",
+    "package:release": "powershell -ExecutionPolicy Bypass -File scripts/package-release.ps1",
     "lint": "oxlint --max-warnings 0",
     "preview": "vite preview",
     "test": "vitest run",

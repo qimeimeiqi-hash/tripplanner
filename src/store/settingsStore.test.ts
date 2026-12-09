@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { beforeEach, describe, expect, it } from 'vitest'
 import { PROVIDER_PRESETS, useSettingsStore } from './settingsStore'
 
@@ -15,6 +18,10 @@ describe('useSettingsStore', () => {
     expect(state.baseUrl).toBe('https://api.openai.com/v1')
     expect(state.model).toBe('gpt-4o-mini')
     expect(state.flavor).toBe('openai-compatible')
+  })
+
+  it('defaults the interface language to English on first launch, so international users are not greeted in Chinese', () => {
+    expect(useSettingsStore.getState().language).toBe('en')
   })
 
   it('switching provider updates baseUrl, model, and flavor to match that preset', () => {

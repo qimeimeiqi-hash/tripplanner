@@ -43,6 +43,10 @@ Pages. No backend, no database, no server-side code anywhere in this repo.
 - **Keep tests in sync**: whenever a source file is modified, update its corresponding test
   file (see Testing conventions below) in the same change. A behavior change with no
   corresponding test update is incomplete work, not a follow-up.
+- **Authorship header**: every source file (`.ts`/`.tsx`/`.css`, scripts) starts with the
+  two-line `SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0` / `Copyright (c) 2026
+  qimeimeiqi` header — add it to new files too. Author/license constants live only in
+  `src/lib/authorship.ts` (used by the app footer and the build banner).
 - **Do not introduce third-party dependencies outside the stack above** without the user's
   explicit approval first. If a task seems to need a library beyond what's listed in Tech
   stack, ask before adding it rather than pulling one in on your own judgment.
@@ -52,6 +56,8 @@ Pages. No backend, no database, no server-side code anywhere in this repo.
 ```bash
 npm run dev          # start Vite dev server
 npm run build         # tsc -b && vite build (type-check, then build to dist/)
+npm run build:offline     # offline/file:// variant to dist-offline/ (see "Offline package" below)
+npm run package:release    # build:offline + print manuals to PDF + zip -> release/Wanderly-v<version>.zip (Windows, needs Edge or Chrome)
 npm run preview        # preview the production build locally
 npm run lint          # oxlint
 npm test            # vitest run (single pass, CI-friendly)
@@ -145,6 +151,23 @@ calls `html2canvas` per block and draws them via `jsPDF` using that plan. Any el
 live Leaflet map doesn't render meaningfully as a static `html2canvas` snapshot (missing tiles,
 misplaced route overlay, and none of it is interactive on paper anyway), so it's better left out
 than included broken.
+
+### Offline package (Gumroad download)
+
+The app is also distributed as a free download on Gumroad: a zip whose `Wanderly.html` is
+double-clicked and runs straight from disk (`file://`), with no local server. `vite build --mode
+offline` (`vite.config.ts`) makes that possible: `base: './'`, one classic IIFE bundle
+(`codeSplitting: false`, so the lazy map / PDF imports are inlined — browsers refuse to load
+`<script type="module">` from `file://`), and a tiny inline plugin that rewrites the script tag
+to `<script defer>`. Everything else (BYO key calls, OSM tiles, localStorage) was verified to
+work from `file://` in Edge. `scripts/package-release.ps1` renames `index.html` to
+`Wanderly.html`, adds `docs/release/README.txt`, prints `docs/manual/{en,zh,ja}.html` to PDF
+with headless Edge/Chrome, and zips the result into `release/` (gitignored, as is
+`dist-offline/`). The version in the zip name comes from `package.json`.
+
+User manuals live in `docs/manual/` (one HTML per language + shared `manual.css`, screenshots
+in `docs/manual/images/`). When a user-facing label changes, update the manuals' quoted UI
+text in all three languages too.
 
 ### Deployment
 
@@ -291,6 +314,36 @@ in `beforeEach` via `useXStore.setState(initialState, true)` and clear `localSto
   馈**：普通按钮点击后动作是瞬时的，但 `exportElementToPdf` 要跑 html2canvas+jsPDF、耗时可达数
   秒，仅有按下瞬间的反馈不够——鼠标一松开、瞬时反馈就消失了，中间这段处理时间用户依然看不出程序
   在跑。这是"点击反馈"和"长耗时操作的进行中状态"两个不同问题，分别解决。
+- **Gumroad 分发形式只给离线包（zip）+ 三语说明书，不附在线网址**：用户明确选择。离线包靠
+  `vite build --mode offline` 产出单个 IIFE 脚本实现双击 `file://` 直接运行，而不是附带本地服
+  务器启动脚本（Windows/Mac 各一套、还依赖 Python/Node，对普通用户门槛太高）。代价是离线包
+  不会自动更新，发新版需要重新打包上传。
+- **首次使用引导推荐 Google Gemini，但默认服务商仍是 OpenAI 预设不变**：实测（2026-12）OpenAI
+  官方 API 对浏览器直连（无论 `file://` 还是 `http://` 来源）CORS 拦截，Gemini/Anthropic/
+  OpenRouter/DeepSeek 均可直连；Gemini 有免费额度，最适合 Gumroad 上的陌生用户。引导卡片的
+  按钮直接 `setProvider('gemini')` 并跳到设置页，而不是改默认值（改默认值会影响已有测试和既有
+  用户的预期）。`fetch` 抛出的 `TypeError`（网络断开或 CORS 拦截）统一映射为
+  `errors.networkFailed`，提示换用 Gemini/OpenRouter，而不是显示原始的 "Failed to fetch"。
+- **Gemini 无效 Key 返回 HTTP 400 而非 401，按响应体特征归一为 401**：`resolveEffectiveHttpStatus`
+  只在 status 为 400 且响应体匹配 `valid API key|API_KEY_INVALID` 时改判为 401，否则用户在
+  最推荐的服务商上填错 Key 只会看到"未知错误"。
+- **「测试连接」不重试**：`testAiConnection` 只发一次极小请求，即使 503 也立即反馈——用户正盯
+  着按钮等结果，45 秒的重试退避在这里不合适。
+- **历史备份用带格式标记的 JSON 文件（`format: 'wanderly-history'`），导入时按 id 去重、本地
+  优先**：单条损坏记录跳过并计数而不是整体拒绝；已存在的 id 跳过（本地的重命名/微调结果不被
+  覆盖），所以重复导入同一文件是安全的。合并后按 `createdAt` 重新排序并同样限 50 条。
+- **首次打开默认界面语言为英文（`settingsStore` 的 `language: 'en'`，`i18n` 的 `lng`/
+  `fallbackLng` 同为 `en`），而不是中文**：Gumroad 面向全球用户，英文是最大公约数；仍然不做浏览
+  器语言自动检测（见上面 i18n 那条），已有用户本地保存的语言设置不受影响。
+- **许可证用 PolyForm Noncommercial 1.0.0，作者署名 qimeimeiqi**：用户要求"免费但不允许别人拿代码
+  牟利"，并能证明代码归属。PolyForm NC 是专为软件设计的非商业许可（CC BY-NC 官方不建议用于软
+  件）。`LICENSE.md` 顶部的 `Required Notice:` 行按协议要求必须随任何副本分发，因此打包脚本会
+  把 `LICENSE.md` 放进 zip。归属印记分多层：源文件 SPDX 头、`package.json` 的 author/license、
+  `index.html` 的 author/copyright meta、App 页脚、以及构建时用 rolldown `postBanner`（压缩之后
+  才插入，不会被 minifier 删掉）写进每个 JS 产物开头的版权注释。这些印记可以被有心人删除，真正
+  的归属证据是 GitHub 上带时间戳的 git 提交历史和 Gumroad 的发布记录。
+- **「清空历史」改为行内二次确认，而不是浏览器原生 `confirm()`**：理由同重命名不用 `prompt()`
+  ——原生弹窗阻塞页面、无法样式化、难以自动化测试。
 
 ## 待办任务清单（TODO）
 

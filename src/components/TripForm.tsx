@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ACCESSIBILITY_NEEDS, CURRENCIES, PREFERENCE_TAGS, TRANSPORT_MODES } from '../lib/options'

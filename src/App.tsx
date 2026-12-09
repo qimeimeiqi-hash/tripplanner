@@ -1,5 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { useEffect, useState } from 'react'
-import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import './App.css'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -7,48 +9,23 @@ import HistoryPanel from './components/HistoryPanel'
 import ItineraryView from './components/ItineraryView'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import LoadingSkeleton from './components/LoadingSkeleton'
+import OnboardingCard from './components/OnboardingCard'
 import SettingsPanel from './components/SettingsPanel'
 import TripForm from './components/TripForm'
-import { AiCallError, callAi } from './lib/aiClient'
-import { extractHttpStatus, getHttpErrorMessage } from './lib/errorMessages'
+import { callAi } from './lib/aiClient'
+import { AUTHOR, COPYRIGHT_YEAR, LICENSE_URL, SOURCE_URL } from './lib/authorship'
+import { describeAiError } from './lib/describeAiError'
 import {
   buildBudgetTrimInstruction,
   buildPrompt,
   buildTweakPrompt,
   parseItineraryResponse,
-  type CoreSectionKey,
 } from './lib/prompt'
 import { useSettingsStore } from './store/settingsStore'
 import { useTripStore } from './store/tripStore'
 import type { Itinerary, TripInput, TripRecord } from './types/itinerary'
 
 type Tab = 'plan' | 'history' | 'settings'
-
-function describeAiError(err: unknown, t: TFunction): string {
-  if (err instanceof AiCallError && err.message === 'MISSING_API_KEY') {
-    return t('errors.missingApiKey')
-  }
-  if (
-    err instanceof Error &&
-    (err.message === 'AI_RESPONSE_NOT_JSON' || err.message === 'AI_RESPONSE_SHAPE_INVALID')
-  ) {
-    return t('errors.invalidResponse')
-  }
-  if (err instanceof Error && err.message.startsWith('AI_RESPONSE_MISSING_CORE_SECTIONS:')) {
-    const missingKeys = err.message.split(':')[1].split(',') as CoreSectionKey[]
-    const sections = missingKeys.map((key) => t(`itinerary.${key}`)).join(', ')
-    return t('errors.missingCoreSections', { sections })
-  }
-  if (err instanceof AiCallError) {
-    // Never show the provider's raw HTTP response body — map it to a readable,
-    // localized explanation plus a suggested next action instead.
-    const status = extractHttpStatus(err.message)
-    const { messageKey, actionKey } = getHttpErrorMessage(status)
-    return `${t(messageKey)} ${t(actionKey)}`
-  }
-  const message = err instanceof Error ? err.message : String(err)
-  return t('errors.requestFailed', { message })
-}
 
 function App() {
   const { t, i18n } = useTranslation()
@@ -66,6 +43,7 @@ function App() {
 
   const language = useSettingsStore((s) => s.language)
   const settings = useSettingsStore()
+  const setProvider = useSettingsStore((s) => s.setProvider)
   const addTrip = useTripStore((s) => s.addTrip)
   const updateTripItinerary = useTripStore((s) => s.updateTripItinerary)
   const renameTrip = useTripStore((s) => s.renameTrip)
@@ -160,6 +138,11 @@ function App() {
     handleTweak(buildBudgetTrimInstruction(result.input.budget, result.input.currency, language))
   }
 
+  function handleUseGemini() {
+    setProvider('gemini')
+    setTab('settings')
+  }
+
   function handleViewHistory(trip: TripRecord) {
     setResult({ itinerary: trip.itinerary, input: trip.input, id: trip.id })
     setTweakLog([])
@@ -220,6 +203,7 @@ function App() {
       <main className="app-main">
         {tab === 'plan' && (
           <>
+            {!settings.apiKey && <OnboardingCard onUseGemini={handleUseGemini} />}
             <TripForm onSubmit={handleGenerate} isGenerating={isGenerating} />
             {isGenerating && <LoadingSkeleton retryStatus={retryStatus} />}
             {error && <p className="error-banner">{error}</p>}
@@ -242,6 +226,21 @@ function App() {
         {tab === 'history' && <HistoryPanel onView={handleViewHistory} onRename={renameTrip} />}
         {tab === 'settings' && <SettingsPanel />}
       </main>
+
+      <footer className="app-footer">
+        <span>
+          © {COPYRIGHT_YEAR}{' '}
+          <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+            {AUTHOR}
+          </a>
+        </span>
+        <span>
+          {t('footer.license')}{' '}
+          <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">
+            PolyForm Noncommercial 1.0.0
+          </a>
+        </span>
+      </footer>
     </div>
   )
 }

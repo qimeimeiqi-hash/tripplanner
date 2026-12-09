@@ -10,6 +10,9 @@
 - **三语界面**：中文 / 日本語 / English，一键切换。
 - **历史行程**：生成过的行程自动保存在本地浏览器，可随时查看、删除。
 - **导出 PDF**：一键把当前行程手册导出为 PDF。
+- **历史备份**：历史行程可导出为 JSON 备份文件，在其他浏览器/电脑上导入。
+- **首次使用引导 + 测试连接**：没有 Key 时引导用户免费获取 Gemini Key，设置页可一键验证 Key 是否可用。
+- **离线包**：`npm run package:release` 生成可双击运行的 zip（含中/日/英三语说明书 PDF），用于 Gumroad 免费分发。
 
 ## 本地开发
 
@@ -23,6 +26,17 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## 打包离线版（Gumroad 下载包）
+
+```bash
+npm run build:offline     # 只构建离线版到 dist-offline/
+npm run package:release   # 构建 + 打印三语说明书 PDF + 打包为 release/Wanderly-v<版本号>.zip
+```
+
+`package:release` 需要 Windows + Microsoft Edge 或 Google Chrome（用于把 `docs/manual/*.html`
+打印成 PDF）。解压后双击 `Wanderly.html` 即可在浏览器中直接运行，无需本地服务器。发布新版前
+先修改 `package.json` 的 `version`。
 
 ## 测试
 
@@ -76,3 +90,13 @@ Releases 对着某个 commit 打 tag，而不是引入新文件。
 ## 技术栈
 
 React + Vite + TypeScript · Zustand (状态与本地持久化) · react-i18next (三语) · Leaflet / react-leaflet (地图) · jsPDF + html2canvas (PDF 导出)
+
+## 许可协议（License）
+
+Copyright (c) 2026 qimeimeiqi。本项目采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)：
+个人学习、研究、非商业用途可以免费使用和修改；**任何商业用途（包括出售、转售本软件或其修改版）
+都需要事先获得作者书面许可**。再分发时必须附带 `LICENSE.md` 及其中的 `Required Notice` 行。
+
+Free for personal and other non-commercial use under the PolyForm Noncommercial License 1.0.0.
+Any commercial use, including selling or reselling this software or a modified version,
+requires the author's written permission.

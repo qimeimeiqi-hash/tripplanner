@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
@@ -82,7 +85,7 @@ export const useSettingsStore = create<SettingsState>()(
       apiKey: '',
       model: PROVIDER_PRESETS[0].defaultModel,
       flavor: PROVIDER_PRESETS[0].flavor,
-      language: 'zh',
+      language: 'en',
       currency: 'JPY',
       setProvider: (providerId) =>
         set(() => {

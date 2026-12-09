@@ -1,0 +1,284 @@
+/* Print stylesheet for the Wanderly user manuals (rendered to PDF with headless Edge/Chrome). */
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+}
+
+:root {
+  --text: #3f3b35;
+  --heading: #24291f;
+  --accent: #6b8c59;
+  --accent-soft: #eef3e8;
+  --warm: #c9773d;
+  --warm-soft: #fbefe2;
+  --border: #e2dccb;
+  --muted: #7a746a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Microsoft YaHei', 'PingFang SC',
+    system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.7;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6mm;
+  page-break-after: always;
+  background:
+    radial-gradient(circle at 85% 18%, var(--accent-soft) 0 70mm, transparent 70.5mm),
+    radial-gradient(circle at 12% 88%, var(--warm-soft) 0 45mm, transparent 45.5mm);
+}
+
+.cover .leaf {
+  width: 22mm;
+  height: 22mm;
+  color: var(--accent);
+}
+
+.cover h1 {
+  font-size: 34pt;
+  line-height: 1.15;
+  margin: 8mm 0 3mm;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.cover .subtitle {
+  font-size: 15pt;
+  color: var(--accent);
+  margin: 0 0 10mm;
+  font-weight: 600;
+}
+
+.cover .pitch {
+  font-size: 11.5pt;
+  max-width: 130mm;
+  margin: 0;
+}
+
+.cover .meta {
+  margin-top: 18mm;
+  font-size: 9.5pt;
+  color: var(--muted);
+}
+
+/* ---------- Table of contents ---------- */
+.toc {
+  page-break-after: always;
+}
+
+.toc ol {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: toc;
+  font-size: 11.5pt;
+}
+
+.toc li {
+  counter-increment: toc;
+  padding: 2.4mm 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.toc li::before {
+  content: counter(toc) '.';
+  display: inline-block;
+  width: 9mm;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Body ---------- */
+h2 {
+  font-size: 17pt;
+  color: var(--heading);
+  margin: 0 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid var(--accent);
+}
+
+h2 .num {
+  color: var(--accent);
+  margin-right: 2mm;
+}
+
+h3 {
+  font-size: 12pt;
+  color: var(--heading);
+  margin: 6mm 0 2mm;
+}
+
+section.chapter {
+  page-break-before: always;
+}
+
+p {
+  margin: 0 0 3mm;
+}
+
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 6mm;
+}
+
+li {
+  margin-bottom: 1.2mm;
+}
+
+strong {
+  color: var(--heading);
+}
+
+code,
+kbd {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 9.5pt;
+  background: #f4f1e8;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 1.2mm;
+}
+
+figure {
+  margin: 4mm 0 5mm;
+  page-break-inside: avoid;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 150mm;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 2mm;
+}
+
+figure.tall img {
+  max-height: 200mm;
+}
+
+figcaption {
+  text-align: center;
+  font-size: 9pt;
+  color: var(--muted);
+  margin-top: 2mm;
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 11mm;
+  margin-bottom: 3mm;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.3mm;
+  width: 7mm;
+  height: 7mm;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 10pt;
+  line-height: 7mm;
+  text-align: center;
+}
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 3mm 4mm;
+  border-radius: 0 2mm 2mm 0;
+  margin: 3mm 0 4mm;
+  page-break-inside: avoid;
+}
+
+.callout.warm {
+  border-left-color: var(--warm);
+  background: var(--warm-soft);
+}
+
+.callout p:last-child,
+.callout ul:last-child {
+  margin-bottom: 0;
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 1mm;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4mm;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  padding: 2mm 2.5mm;
+}
+
+th {
+  background: var(--accent-soft);
+  color: var(--heading);
+}
+
+.folder {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 9.5pt;
+  background: #f8f6ef;
+  border: 1px solid var(--border);
+  border-radius: 2mm;
+  padding: 3mm 4mm;
+  white-space: pre;
+  line-height: 1.6;
+  margin: 0 0 4mm;
+}
+
+.closing {
+  text-align: center;
+  margin-top: 10mm;
+  padding: 6mm;
+  border: 1px dashed var(--accent);
+  border-radius: 3mm;
+  page-break-inside: avoid;
+}

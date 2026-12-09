@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wanderly thumbnail</title>
+<style>
+  /* Gumroad square thumbnail, rendered at 1200x1200 and screenshotted.
+     Shown small in Discover / the profile grid, so text is large and sparse. */
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 1200px; overflow: hidden; position: relative;
+    background: #faf7ec; color: #24291f;
+    font-family: 'Segoe UI', 'Yu Gothic UI', 'Microsoft YaHei', sans-serif;
+  }
+  .map {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 560px;
+    /* Offset so only the inside of the route map shows (not the section heading above it). */
+    background: url('../manual/images/en-result.png') center -770px / 1400px auto no-repeat;
+    filter: saturate(0.85);
+  }
+  .map::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(#faf7ec 0%, rgba(250, 247, 236, 0.55) 30%, rgba(250, 247, 236, 0) 60%);
+  }
+  .blob { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: #e7efdf; right: -330px; top: -420px; }
+  .content { position: absolute; left: 96px; top: 110px; right: 96px; }
+  .leaf { width: 120px; height: 120px; color: #7a9c68; }
+  h1 { font-size: 168px; line-height: 1; margin: 26px 0 18px; letter-spacing: -4px; }
+  .tag { font-size: 64px; font-weight: 700; color: #6b8c59; margin: 0; }
+  .badges { position: absolute; left: 96px; bottom: 96px; display: flex; gap: 20px; }
+  .badge { font-size: 54px; font-weight: 800; padding: 18px 40px; border-radius: 999px; background: #7a9c68; color: #fff;
+    box-shadow: 0 12px 30px -10px rgba(60, 60, 30, 0.45); }
+  .badge.light { background: #fffdf6; color: #5e7e4d; border: 4px solid #7a9c68; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="map"></div>
+  <div class="content">
+    <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-3-7-6.5-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5C19 14.5 16 18 12 21Z" fill="currentColor"/><path d="M12 21V10" stroke="#faf7ec" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <h1>Wanderly</h1>
+    <p class="tag">AI Travel Planner</p>
+  </div>
+  <div class="badges">
+    <span class="badge">FREE</span>
+    <span class="badge light">EN · 日本語 · 中文</span>
+  </div>
+</body>
+</html>

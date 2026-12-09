@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { useSettingsStore, type SupportedLanguage } from '../store/settingsStore'
 
 const LANGUAGES: { code: SupportedLanguage; label: string }[] = [

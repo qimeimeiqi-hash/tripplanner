@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Wanderly 取扱説明書</title>
+<link rel="stylesheet" href="manual.css">
+<style>body { font-family: 'Yu Gothic UI', 'Hiragino Sans', 'Meiryo', 'Noto Sans JP', 'Segoe UI', sans-serif; }</style>
+</head>
+<body>
+
+<div class="cover">
+  <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5C19 14.5 16 18 12 21Z" fill="currentColor"/><path d="M12 21V10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <h1>Wanderly<br>取扱説明書</h1>
+  <p class="subtitle">AI 旅行プランナー ― 無料・プライベート・ブラウザだけで動く</p>
+  <p class="pitch">出発地と目的地を入力するだけで、Wanderly が旅のしおりを丸ごと作成します。見どころ、ルートマップ、日程表、交通ルート、予算内訳、必食グルメ、注意点、持ち物リストまで。PDF でそのまま保存できます。</p>
+  <p class="meta">バージョン 1.0 · © 2026 qimeimeiqi · 日本語 · 画面は日本語・English・中文に対応</p>
+</div>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li>必要なもの</li>
+    <li>Wanderly を開く</li>
+    <li>無料の AI キーを取得して接続する</li>
+    <li>はじめての旅程を作る</li>
+    <li>旅程を見る・調整する・書き出す</li>
+    <li>履歴とバックアップ</li>
+    <li>プライバシーと費用</li>
+    <li>困ったときは</li>
+  </ol>
+</div>
+
+<section class="chapter">
+  <h2><span class="num">1</span>必要なもの</h2>
+  <ul>
+    <li><strong>最新のブラウザが入ったパソコン</strong> ― Google Chrome、Microsoft Edge、Safari、Firefox のいずれか。Windows・macOS どちらでも使えます。</li>
+    <li><strong>インターネット接続</strong> ― AI と地図はオンラインのサービスです。インストールは不要です。</li>
+    <li><strong>AI の API キー</strong> ― AI サービスが発行する個人用のアクセスキーです。Google Gemini には無料枠があり、第 3 章の手順で 2 分ほどで取得できます。</li>
+  </ul>
+
+  <h3>ダウンロードの中身</h3>
+  <div class="folder">Wanderly/
+├── Wanderly.html          ← これをダブルクリックして起動
+├── assets/                （アプリ本体。Wanderly.html と同じ場所に置いてください）
+├── favicon.svg
+├── README.txt             （3 か国語のクイックスタート）
+└── Manuals/
+    ├── Wanderly-User-Guide-EN.pdf
+    ├── Wanderly-使用说明书-中文.pdf
+    └── Wanderly-取扱説明書-日本語.pdf</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Wanderly を開く</h2>
+  <ol class="steps">
+    <li>ダウンロードした .zip を<strong>展開</strong>します。Windows：右クリック →「すべて展開…」、Mac：ダブルクリック。</li>
+    <li><code>Wanderly</code> フォルダーを「ドキュメント」など決まった場所に移動します。.zip の中から直接開かないでください。</li>
+    <li><strong><code>Wanderly.html</code> をダブルクリック</strong>します。いつものブラウザで開いたページがアプリです。</li>
+    <li>ページをブックマーク（<kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>⌘</kbd>+<kbd>D</kbd>）しておくと、次回からワンクリックで開けます。</li>
+  </ol>
+  <p>はじめて開いたときは英語で表示されます。右上の <strong>日本語</strong> をクリックすると日本語になり、次回以降も記憶されます。右上の <strong>中文 / 日本語 / English</strong> ボタンでいつでも表示言語を切り替えられます。旅程も選んでいる言語で作成されます。</p>
+  <div class="callout warm">
+    <p class="callout-title">いつも同じブラウザで開いてください</p>
+    <p>設定と履歴は、Wanderly を開いたブラウザの中に保存されます。別のブラウザで開いたり、フォルダーを移動したりすると履歴が空に見えることがあります。切り替える前に「履歴 → バックアップを書き出す」をご利用ください（第 6 章）。</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>無料の AI キーを取得して接続する</h2>
+  <p>はじめて開くとウェルカムカードが表示され、手順を案内します。</p>
+  <figure><img src="images/ja-onboarding.png" alt="ウェルカムカード"><figcaption>キーを保存するまでウェルカムカードが表示されます。</figcaption></figure>
+
+  <h3>Google Gemini のキーを取得（無料枠あり）</h3>
+  <ol class="steps">
+    <li>ウェルカムカードの <strong>Google AI Studio でキーを取得</strong> をクリックします（または <code>aistudio.google.com/apikey</code> へ）。</li>
+    <li>Google アカウントでログインし、<strong>Create API key</strong> をクリックしてキー（<code>AIza…</code> で始まる文字列）をコピーします。</li>
+    <li>Wanderly に戻り、<strong>Gemini を使って設定へ</strong> をクリック。プロバイダー・エンドポイント・モデルが自動で入力されます。</li>
+    <li><strong>APIキー</strong> 欄にキーを貼り付け、<strong>接続テスト</strong> をクリック。「接続に成功しました！」と表示されれば準備完了です。</li>
+  </ol>
+  <figure><img src="images/ja-settings.png" alt="設定"><figcaption>設定画面 ― キーを貼り付けて「接続テスト」。</figcaption></figure>
+
+  <h3>そのほかのプロバイダー</h3>
+  <table>
+    <tr><th>プロバイダー</th><th>メモ</th></tr>
+    <tr><td>Google Gemini</td><td>おすすめ。無料枠あり。混雑時に「過負荷」となる場合がありますが、Wanderly が自動で再試行します。</td></tr>
+    <tr><td>OpenRouter</td><td>1 つのキーで多数のモデル（OpenAI・Claude のモデルを含む）を利用可能。従量課金、一部無料モデルあり。</td></tr>
+    <tr><td>DeepSeek</td><td>低価格の従量課金。</td></tr>
+    <tr><td>Anthropic (Claude)</td><td>質の高い旅程。従量課金。</td></tr>
+    <tr><td>OpenAI</td><td>OpenAI 公式 API はブラウザからの直接リクエストを拒否する場合があります。接続エラーが出たら、OpenRouter 経由で OpenAI のモデルをお使いください。</td></tr>
+    <tr><td>Custom（カスタム）</td><td>OpenAI 互換のサービスならエンドポイントとモデル名を入力して利用できます。</td></tr>
+  </table>
+  <p>プロバイダーを切り替えると適切な既定モデルが入力されます。モデル名はいつでも変更できます。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>はじめての旅程を作る</h2>
+  <p><strong>プラン作成</strong> タブを開き、フォームに入力します。</p>
+  <figure><img src="images/ja-form.png" alt="入力フォーム"><figcaption>例：2 名、東京 → 京都、電車、2 日間、予算 12 万円。</figcaption></figure>
+  <table>
+    <tr><th>項目</th><th>入力内容</th></tr>
+    <tr><td>出発地 / 目的地</td><td>都市名や地域名。必須です。</td></tr>
+    <tr><td>国・地域（任意）</td><td>同じ地名が複数ある場合に役立ちます（例：Paris なら「フランス（米テキサス州ではない）」）。</td></tr>
+    <tr><td>予算 + 通貨（任意）</td><td>同行者全員分の合計予算。空欄にすると AI が現実的な予算を提案します。</td></tr>
+    <tr><td>日数（任意）</td><td>旅行日数。空欄にすると AI が決めます。</td></tr>
+    <tr><td>旅行人数</td><td>同行者の人数。予算と交通は全員分で計画されます。</td></tr>
+    <tr><td>移動手段</td><td>目的地までの移動手段：飛行機・電車・車・バス・船・複数手段。</td></tr>
+    <tr><td>特別な配慮（任意）</td><td>高齢者・子ども連れ・車いす ― ペースやルートが調整されます。</td></tr>
+    <tr><td>旅行の好み</td><td>自然・景観、歴史・文化、グルメ、ショッピング、アート・展示、ナイトライフ、家族旅行、アウトドア・冒険、のんびり・リゾート、写真・映えスポット から複数選択できます。</td></tr>
+  </table>
+  <p><strong>行程を作成</strong> をクリックします。通常 30〜90 秒ほどかかります。AI が混雑しているときは自動で再試行し、黄色の案内が表示されますので、そのままお待ちください。</p>
+  <div class="callout">
+    <p class="callout-title">ヒント：予算が足りないときは？</p>
+    <p>予算に合わせるために旅の質を落とすことはせず、現実的でいちばんコスパの良いプランを作成し、予算超過をお知らせします。</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>旅程を見る・調整する・書き出す</h2>
+  <figure class="tall"><img src="images/ja-result.png" alt="作成された旅程"><figcaption>作成された旅程（サンプル）。</figcaption></figure>
+  <p>すべての旅程に次の内容が含まれます。</p>
+  <ul>
+    <li><strong>見どころ</strong> ― 営業時間や料金の目安つき（AI による推定です。公式情報をご確認ください）。</li>
+    <li><strong>ルートマップ</strong> ― 拡大・移動できる OpenStreetMap の地図。</li>
+    <li><strong>交通ルート</strong>・<strong>日程表</strong>・<strong>予算内訳</strong>・<strong>必食グルメ</strong>・<strong>注意点・トラブル回避</strong>・<strong>持ち物リスト</strong>・<strong>旅のヒント</strong>。</li>
+  </ul>
+
+  <h3>お好みに調整</h3>
+  <p>気になるところがあれば、<strong>お好みに調整</strong> 欄にひとこと入力して <strong>変更</strong> をクリック。例：「2日目の美術館を公園に変更して」「1日目をもっとゆったりに」。指定した部分だけが変わり、ほかはそのまま残ります。</p>
+
+  <h3>予算オーバーのときは</h3>
+  <p>合計が予算を 20% 以上超えると警告が表示され、<strong>自動で予算内に調整</strong> ボタンで予算内に収まるよう作り直せます。</p>
+
+  <h3>PDF で保存</h3>
+  <p>旅程上部の <strong>PDFを書き出す</strong> をクリックすると、数秒「書き出し中…」と表示されたあと PDF が保存されます。（操作できない紙面では意味がないため、地図は PDF に含まれません。）</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>履歴とバックアップ</h2>
+  <p>作成した旅程は <strong>履歴</strong> タブに自動保存されます（最新 50 件まで）。調整した内容も反映されます。</p>
+  <figure><img src="images/ja-history.png" alt="履歴"><figcaption>履歴画面とバックアップボタン。</figcaption></figure>
+  <ul>
+    <li><strong>表示</strong> で旅程を再表示、<strong>名前を変更</strong> で好きな名前に、<strong>削除</strong> で 1 件ずつ削除できます。</li>
+    <li><strong>履歴を全て削除</strong> は確認してから削除するので、誤操作を防げます。</li>
+    <li><strong>バックアップを書き出す</strong> で全旅程を <code>wanderly-backup-年-月-日.json</code> ファイルとして保存します。</li>
+    <li><strong>バックアップを読み込む</strong> で別のパソコンやブラウザ、削除後でも復元できます。すでにある旅程はスキップされるので、何度読み込んでも安全です。</li>
+  </ul>
+  <div class="callout warm">
+    <p class="callout-title">定期的なバックアップを</p>
+    <p>ブラウザの「サイトデータ / Cookie」を削除すると、Wanderly の履歴も消えます。バックアップファイルがあれば安心です。</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>プライバシーと費用</h2>
+  <ul>
+    <li><strong>アカウント不要、サーバーなし。</strong>Wanderly はパソコン上のファイルだけで動き、データを集める Wanderly のサーバーはありません。</li>
+    <li><strong>キーはあなたの手元だけに。</strong>API キーはブラウザ内にのみ保存され、選んだ AI サービスへ直接送信されます。それ以外には送られません。</li>
+    <li><strong>AI サービスに送られる内容：</strong>旅程作成のための旅行情報（場所・日数・予算・好み）。各サービスのプライバシーポリシーが適用されます。</li>
+    <li><strong>費用：</strong>Wanderly 自体は無料です。AI の利用料はご自身のアカウントでサービス提供元から請求されます。Gemini の無料枠なら、個人の通常利用ではほぼ費用はかかりません。旅程 1 件はリクエスト 1 回です。</li>
+    <li>同じパソコン・ブラウザを使える人は、保存したキーも使えます。共用パソコンでは使い終わったら設定からキーを消してください。</li>
+  </ul>
+  <h3>ライセンス</h3>
+  <p>Wanderly © 2026 qimeimeiqi。本ソフトウェアは <strong>PolyForm Noncommercial License 1.0.0</strong>（<code>LICENSE.md</code> 参照）で提供されます。個人の非商用利用は無料です。販売・再販売その他の商用利用（改変版を含む）には、作者の書面による許可が必要です。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>困ったときは</h2>
+  <table>
+    <tr><th>メッセージ・症状</th><th>対処法</th></tr>
+    <tr><td>「「設定」でAPIキーを入力してください」</td><td>第 3 章の手順でキーを追加してください。</td></tr>
+    <tr><td>「APIキーが無効か、期限切れです」</td><td>キーを空白なしでコピーし直し、サービス側で有効になっているか確認してください。</td></tr>
+    <tr><td>「AI サービスに接続できません」</td><td>ネット接続を確認してください。OpenAI を直接使っている場合は Gemini か OpenRouter に切り替えてください。</td></tr>
+    <tr><td>「リクエスト先のエンドポイントまたはモデルが見つかりません」</td><td>設定のモデル名を確認するか、プロバイダーを選び直して既定値に戻してください。</td></tr>
+    <tr><td>「リクエストが多すぎて、プロバイダーのレート制限に達しました」</td><td>1 分ほど待ってから再試行してください。無料枠には 1 分あたりの回数制限があります。</td></tr>
+    <tr><td>黄色の「自動再試行」表示</td><td>サービスが混雑しています。最大 5 回まで自動で再試行します。</td></tr>
+    <tr><td>「AIの応答を解析できませんでした」・「必須項目が不足しています」</td><td>もう一度作成するか、より高性能なモデルをお試しください。</td></tr>
+    <tr><td>履歴が空になっている</td><td>以前と同じブラウザで同じ Wanderly.html を開いているか確認してください。違う場合はバックアップを読み込んでください。</td></tr>
+    <tr><td>地図が表示されない</td><td>地図の表示にはネット接続が必要です。接続後にページを再読み込みしてください。</td></tr>
+  </table>
+
+  <div class="closing">
+    <p><strong>Wanderly を気に入っていただけましたか？</strong></p>
+    <p>Gumroad のページで評価やひとことレビューをいただけると、ほかの旅行者にも届きやすくなります。ありがとうございます。素敵な旅を！🌿</p>
+  </div>
+</section>
+
+</body>
+</html>

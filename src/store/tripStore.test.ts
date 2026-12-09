@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { TripRecord } from '../types/itinerary'
 import { useTripStore } from './tripStore'
@@ -137,5 +140,57 @@ describe('useTripStore', () => {
     useTripStore.getState().updateTripItinerary('does-not-exist', { ...original.itinerary, summary: 'x' })
 
     expect(useTripStore.getState().history.find((t) => t.id === 'only-trip')?.itinerary.summary).toBe('')
+  })
+
+  it('importTrips adds new trips and keeps the whole history sorted newest first', () => {
+    useTripStore.getState().addTrip(makeTrip('existing', 2000))
+
+    const added = useTripStore.getState().importTrips([makeTrip('older', 1000), makeTrip('newer', 3000)])
+
+    expect(added).toBe(2)
+    expect(useTripStore.getState().history.map((t) => t.id)).toEqual(['newer', 'existing', 'older'])
+  })
+
+  it('importTrips skips trips whose id already exists, keeping the local copy untouched', () => {
+    useTripStore.getState().addTrip(makeTrip('same-id', 1000))
+    useTripStore.getState().renameTrip('same-id', 'Local name')
+    const incoming = { ...makeTrip('same-id', 1000), name: 'Imported name' }
+
+    const added = useTripStore.getState().importTrips([incoming])
+
+    expect(added).toBe(0)
+    const { history } = useTripStore.getState()
+    expect(history).toHaveLength(1)
+    expect(history[0].name).toBe('Local name')
+  })
+
+  it('importTrips also de-duplicates repeated ids within the imported list itself', () => {
+    const added = useTripStore.getState().importTrips([makeTrip('dup', 1000), makeTrip('dup', 1000)])
+
+    expect(added).toBe(1)
+    expect(useTripStore.getState().history.map((t) => t.id)).toEqual(['dup'])
+  })
+
+  it('importTrips caps the merged history at 50, dropping the oldest entries', () => {
+    for (let i = 0; i < 45; i++) {
+      useTripStore.getState().addTrip(makeTrip(`local-${i}`, 10_000 + i))
+    }
+    const incoming = Array.from({ length: 10 }, (_, i) => makeTrip(`imported-${i}`, i))
+
+    useTripStore.getState().importTrips(incoming)
+
+    const ids = useTripStore.getState().history.map((t) => t.id)
+    expect(ids).toHaveLength(50)
+    // The 5 newest imports (createdAt 5..9) fit; the 5 oldest (0..4) are dropped.
+    expect(ids).toContain('imported-5')
+    expect(ids).not.toContain('imported-4')
+    expect(ids[0]).toBe('local-44')
+  })
+
+  it('importTrips with an empty list changes nothing and reports 0 added', () => {
+    useTripStore.getState().addTrip(makeTrip('a'))
+
+    expect(useTripStore.getState().importTrips([])).toBe(0)
+    expect(useTripStore.getState().history.map((t) => t.id)).toEqual(['a'])
   })
 })
