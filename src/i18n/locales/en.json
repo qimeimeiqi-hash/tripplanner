@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Wanderly",
-    "tagline": "Enter your origin, destination, and preferences, and this site creates a detailed travel handbook for you"
+    "tagline": "Enter your origin, destination, and preferences, and Wanderly creates a detailed travel handbook for you"
   },
   "nav": {
     "plan": "Plan a Trip",
@@ -107,7 +107,10 @@
     "apiKeyHint": "Your key is stored only in this browser's localStorage, never uploaded anywhere, and sent directly from your browser to the provider you choose.",
     "model": "Model Name",
     "language": "Interface Language",
-    "save": "Saved automatically"
+    "save": "Saved automatically",
+    "testConnection": "Test Connection",
+    "testing": "Testing…",
+    "testSuccess": "Connected! You can now plan a trip."
   },
   "history": {
     "empty": "No itineraries generated yet",
@@ -117,7 +120,15 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
-    "clearAll": "Clear All"
+    "clearAll": "Clear All",
+    "exportBackup": "Export Backup",
+    "importBackup": "Import Backup",
+    "backupHint": "History is stored only in this browser. Before switching computers or browsers, export a backup file and import it on the new one.",
+    "importResult": "Imported {{added}} trip(s) ({{duplicates}} already present and skipped, {{skipped}} damaged and ignored).",
+    "importNotJson": "Can't read this file: it isn't a valid backup file (invalid JSON).",
+    "importUnrecognized": "This is not a Wanderly backup. Please choose a .json file created with \"Export Backup\".",
+    "clearConfirm": "Delete all {{count}} saved trips? This cannot be undone.",
+    "clearConfirmYes": "Yes, clear all"
   },
   "errors": {
     "missingApiKey": "Please enter an API key in Settings first",
@@ -148,9 +159,22 @@
         "action": "The app already retried automatically. If it keeps failing, try again later or switch providers/models."
       },
       "unknown": {
-        "message": "Something went wrong while generating your itinerary.",
+        "message": "An unknown error occurred while contacting the AI provider.",
         "action": "Try again. If the problem persists, check your network connection or switch providers/models."
       }
-    }
+    },
+    "networkFailed": "Couldn't reach the AI provider. Either your network is offline, or this provider doesn't allow direct calls from a browser (the official OpenAI API, for example). Check your connection, or switch to Google Gemini or OpenRouter in Settings."
+  },
+  "onboarding": {
+    "title": "Welcome to Wanderly! 3 quick steps to get started",
+    "intro": "Wanderly uses your own AI API key to plan trips, and the key stays in this computer's browser. Don't have one? Google Gemini is recommended — it has a free tier.",
+    "step1": "Open Google AI Studio, sign in with a Google account, click \"Create API key\", and copy it.",
+    "step2": "Click the button below, paste the key into the \"API Key\" field, then click \"Test Connection\".",
+    "step3": "Once you see \"Connected\", go back to \"Plan a Trip\", enter a destination, and go.",
+    "getKey": "Get a key in Google AI Studio",
+    "useGemini": "Use Gemini & open Settings"
+  },
+  "footer": {
+    "license": "Free for personal, non-commercial use. Commercial use requires the author's permission."
   }
 }

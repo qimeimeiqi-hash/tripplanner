@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wanderly User Guide</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="cover">
+  <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5C19 14.5 16 18 12 21Z" fill="currentColor"/><path d="M12 21V10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <h1>Wanderly<br>User Guide</h1>
+  <p class="subtitle">Your AI travel planner — free, private, runs in your browser</p>
+  <p class="pitch">Type where you're leaving from and where you want to go. Wanderly builds a complete trip handbook: highlights, a route map, a day-by-day plan, transport, a budget breakdown, must-eat food, pitfalls to avoid, and a packing list — ready to save as a PDF.</p>
+  <p class="meta">Version 1.0 · © 2026 qimeimeiqi · English · Interface available in English, 日本語 and 中文</p>
+</div>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>What you need</li>
+    <li>Open Wanderly</li>
+    <li>Get a free AI key and connect it</li>
+    <li>Plan your first trip</li>
+    <li>Read, adjust and export your itinerary</li>
+    <li>History and backups</li>
+    <li>Privacy and costs</li>
+    <li>Troubleshooting</li>
+  </ol>
+</div>
+
+<section class="chapter">
+  <h2><span class="num">1</span>What you need</h2>
+  <ul>
+    <li><strong>A computer with a modern browser</strong> — Google Chrome, Microsoft Edge, Safari or Firefox (latest versions). Wanderly works on Windows and macOS.</li>
+    <li><strong>An internet connection</strong> while you plan — the AI and the map tiles are online services. Nothing needs to be installed.</li>
+    <li><strong>An AI API key</strong> — a personal access code from an AI provider. Google Gemini offers a free tier, and Chapter 3 shows how to get one in about two minutes.</li>
+  </ul>
+
+  <h3>What's in the download</h3>
+  <div class="folder">Wanderly/
+├── Wanderly.html          ← double-click this to start
+├── assets/                (app files — keep next to Wanderly.html)
+├── favicon.svg
+├── README.txt             (quick start in 3 languages)
+└── Manuals/
+    ├── Wanderly-User-Guide-EN.pdf
+    ├── Wanderly-使用说明书-中文.pdf
+    └── Wanderly-取扱説明書-日本語.pdf</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Open Wanderly</h2>
+  <ol class="steps">
+    <li><strong>Unzip</strong> the downloaded file. On Windows, right-click the .zip → <em>Extract All…</em>. On a Mac, double-click the .zip.</li>
+    <li>Move the <code>Wanderly</code> folder somewhere permanent, such as <em>Documents</em>. Don't run it from inside the .zip.</li>
+    <li><strong>Double-click <code>Wanderly.html</code></strong>. It opens in your default browser — that's the app.</li>
+    <li>Bookmark the page (<kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>⌘</kbd>+<kbd>D</kbd>) so you can come back in one click.</li>
+  </ol>
+  <p>Switch the interface language at any time with the <strong>English / 日本語 / 中文</strong> buttons in the top-right corner. The itinerary is written in the language you have selected.</p>
+  <div class="callout warm">
+    <p class="callout-title">Always use the same browser</p>
+    <p>Your settings and saved trips live inside the browser you open Wanderly with. If you open it in a different browser — or move the folder — you may see an empty history. Use <strong>History → Export Backup</strong> before switching (see Chapter 6).</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>Get a free AI key and connect it</h2>
+  <p>The first time you open Wanderly, a welcome card walks you through this.</p>
+  <figure><img src="images/en-onboarding.png" alt="Welcome card"><figcaption>The welcome card appears until a key is saved.</figcaption></figure>
+
+  <h3>Get a Google Gemini key (free tier)</h3>
+  <ol class="steps">
+    <li>Click <strong>Get a key in Google AI Studio</strong> on the welcome card (or visit <code>aistudio.google.com/apikey</code>).</li>
+    <li>Sign in with any Google account and click <strong>Create API key</strong>. Copy the key (it starts with <code>AIza…</code>).</li>
+    <li>Back in Wanderly, click <strong>Use Gemini &amp; open Settings</strong>. The provider, Base URL and model are filled in for you.</li>
+    <li>Paste your key into <strong>API Key</strong>, then click <strong>Test Connection</strong>. When you see <em>"Connected!"</em> you're ready.</li>
+  </ol>
+  <figure><img src="images/en-settings.png" alt="Settings"><figcaption>Settings — paste the key and press Test Connection.</figcaption></figure>
+
+  <h3>Other providers</h3>
+  <table>
+    <tr><th>Provider</th><th>Notes</th></tr>
+    <tr><td>Google Gemini</td><td>Recommended. Free tier available; at busy times it may answer "overloaded" — Wanderly retries automatically.</td></tr>
+    <tr><td>OpenRouter</td><td>One key for many models (including OpenAI and Claude models). Pay-as-you-go, some free models.</td></tr>
+    <tr><td>DeepSeek</td><td>Low-cost, pay-as-you-go.</td></tr>
+    <tr><td>Anthropic (Claude)</td><td>High-quality itineraries, pay-as-you-go.</td></tr>
+    <tr><td>OpenAI</td><td>OpenAI's official API may refuse requests made directly from a browser. If you see a connection error, use OpenAI models through OpenRouter instead.</td></tr>
+    <tr><td>Custom</td><td>Any OpenAI-compatible service: enter its Base URL and model name.</td></tr>
+  </table>
+  <p>Changing the provider fills in a sensible default model. You can type a different model name at any time.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Plan your first trip</h2>
+  <p>Open the <strong>Plan a Trip</strong> tab and fill in the form:</p>
+  <figure><img src="images/en-form.png" alt="Trip form"><figcaption>Example: two people, Tokyo → Kyoto by train, 2 days, ¥120,000.</figcaption></figure>
+  <table>
+    <tr><th>Field</th><th>What to enter</th></tr>
+    <tr><td>Origin / Destination</td><td>A city or area. Required.</td></tr>
+    <tr><td>Country/Region (optional)</td><td>Helps when names are ambiguous, e.g. "France, not Texas" for Paris.</td></tr>
+    <tr><td>Budget + Currency (optional)</td><td>Total budget for the whole group. Clear the box to let the AI suggest a realistic budget.</td></tr>
+    <tr><td>Days (optional)</td><td>Trip length. Clear the box to let the AI choose.</td></tr>
+    <tr><td>Traveler Count</td><td>Number of people (budget and transport are planned for all of them).</td></tr>
+    <tr><td>Transport Mode</td><td>How you'll travel to the destination: flight, train, car, bus, ship, or mixed.</td></tr>
+    <tr><td>Accessibility Needs</td><td>Elderly travelers, children, or wheelchair access — the plan adjusts pace and routes.</td></tr>
+    <tr><td>Preferences</td><td>Pick any interests: nature, history, food, shopping, art, nightlife, family, outdoor, relaxation, photography.</td></tr>
+  </table>
+  <p>Click <strong>Generate Itinerary</strong>. Generation usually takes 30–90 seconds. If the AI service is busy, Wanderly retries automatically and shows an amber notice — just wait.</p>
+  <div class="callout">
+    <p class="callout-title">Tip: unrealistic budgets</p>
+    <p>If your budget is too low for the trip, Wanderly still plans the best-value realistic trip rather than a bad one — and warns you that it's over budget.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Read, adjust and export your itinerary</h2>
+  <figure class="tall"><img src="images/en-result.png" alt="Generated itinerary"><figcaption>A generated itinerary (sample content).</figcaption></figure>
+  <p>Every itinerary includes:</p>
+  <ul>
+    <li><strong>Highlights</strong> with estimated opening hours and ticket prices (AI estimates — check official sources).</li>
+    <li><strong>Route Map</strong> — an interactive OpenStreetMap you can zoom and drag.</li>
+    <li><strong>Transport Plan</strong>, <strong>Daily Plan</strong>, <strong>Budget Breakdown</strong>, <strong>Must-Eat Food</strong>, <strong>Pitfalls to Avoid</strong>, <strong>Packing Checklist</strong> and <strong>Travel Tips</strong>.</li>
+  </ul>
+
+  <h3>Adjust to your liking</h3>
+  <p>Not quite right? Type a request in the <strong>Adjust to Your Liking</strong> box — for example <em>"Swap day 2's museum for a park"</em> or <em>"Make day 1 less rushed"</em> — and click <strong>Modify</strong>. Only that part changes; the rest stays.</p>
+
+  <h3>Over budget?</h3>
+  <p>If the total is more than 20% over your budget, a warning appears with an <strong>Auto-Trim to Budget</strong> button that rewrites the plan to fit.</p>
+
+  <h3>Save as PDF</h3>
+  <p>Click <strong>Export PDF</strong> at the top of the itinerary. The button shows "Exporting…" for a few seconds, then your browser saves the PDF. (The live map is left out of the PDF, since it isn't useful on paper.)</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>History and backups</h2>
+  <p>Every itinerary is saved automatically in the <strong>History</strong> tab (up to the 50 most recent). Adjustments update the saved copy.</p>
+  <figure><img src="images/en-history.png" alt="History"><figcaption>History with backup buttons.</figcaption></figure>
+  <ul>
+    <li><strong>View</strong> opens a trip again. <strong>Rename</strong> gives it your own name. <strong>Delete</strong> removes one trip.</li>
+    <li><strong>Clear All</strong> asks for confirmation before deleting everything.</li>
+    <li><strong>Export Backup</strong> downloads a <code>wanderly-backup-YYYY-MM-DD.json</code> file with all your trips.</li>
+    <li><strong>Import Backup</strong> loads such a file — on another computer, in another browser, or after clearing. Trips you already have are skipped, so importing twice is safe.</li>
+  </ul>
+  <div class="callout warm">
+    <p class="callout-title">Back up regularly</p>
+    <p>Clearing your browser's "site data / cookies" also erases Wanderly's history. A backup file protects you from that.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Privacy and costs</h2>
+  <ul>
+    <li><strong>No account, no server.</strong> Wanderly is a set of files on your computer. There is no Wanderly server collecting your data.</li>
+    <li><strong>Your key stays with you.</strong> The API key is stored only in your browser and is sent directly to the AI provider you chose — never anywhere else.</li>
+    <li><strong>What's sent to the AI provider:</strong> your trip details (places, dates, budget, preferences) so it can write the itinerary. The provider's own privacy policy applies.</li>
+    <li><strong>Costs:</strong> Wanderly itself is free. AI usage is billed by your provider under your own account; with Gemini's free tier, typical personal use costs nothing. One itinerary is a single request.</li>
+    <li>Anyone who uses your computer and browser can use your saved key. On a shared computer, clear the key in Settings when you're done.</li>
+  </ul>
+  <h3>License</h3>
+  <p>Wanderly © 2026 qimeimeiqi. Licensed under the <strong>PolyForm Noncommercial License 1.0.0</strong> (see <code>LICENSE.md</code>): free for personal, non-commercial use. Selling, reselling or any commercial use — including of modified versions — requires the author's written permission.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>Troubleshooting</h2>
+  <table>
+    <tr><th>Message or symptom</th><th>What to do</th></tr>
+    <tr><td>"Please enter an API key in Settings first"</td><td>Follow Chapter 3 to add a key.</td></tr>
+    <tr><td>"Your API key is invalid or has expired"</td><td>Copy the key again carefully (no spaces) and check it is enabled at your provider.</td></tr>
+    <tr><td>"Couldn't reach the AI provider"</td><td>Check your internet connection. If you're using OpenAI directly, switch to Gemini or OpenRouter.</td></tr>
+    <tr><td>"The requested API endpoint or model could not be found"</td><td>Check the model name in Settings — or reselect the provider to restore its default.</td></tr>
+    <tr><td>"Too many requests — you've hit the provider's rate limit"</td><td>Wait a minute and try again; free tiers have per-minute limits.</td></tr>
+    <tr><td>Amber "retrying" notice</td><td>The provider is busy. Wanderly retries up to 5 times automatically.</td></tr>
+    <tr><td>"Could not parse the AI response" or "…is missing required sections"</td><td>Click Generate again, or try a stronger model.</td></tr>
+    <tr><td>History is empty</td><td>Make sure you opened the same Wanderly.html in the same browser as before. Otherwise import your backup.</td></tr>
+    <tr><td>Map is blank</td><td>Map tiles need an internet connection; reload the page once you're online.</td></tr>
+  </table>
+
+  <div class="closing">
+    <p><strong>Enjoying Wanderly?</strong></p>
+    <p>A rating or a short review on the Gumroad page helps other travelers find it — thank you, and have a wonderful trip! 🌿</p>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,13 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { describe, expect, it } from 'vitest'
-import { extractHttpStatus, getHttpErrorMessage } from './errorMessages'
+import {
+  extractHttpStatus,
+  getHttpErrorMessage,
+  isNetworkFailure,
+  resolveEffectiveHttpStatus,
+} from './errorMessages'
 
 describe('extractHttpStatus', () => {
   it('extracts the numeric status from an HTTP_<status>: prefixed message', () => {
@@ -77,5 +85,51 @@ describe('getHttpErrorMessage', () => {
       messageKey: 'errors.http.unknown.message',
       actionKey: 'errors.http.unknown.action',
     })
+  })
+})
+
+describe('isNetworkFailure', () => {
+  it('treats the TypeError fetch throws on a network/CORS failure as a network failure', () => {
+    expect(isNetworkFailure(new TypeError('Failed to fetch'))).toBe(true)
+  })
+
+  it('treats Firefox\'s differently-worded fetch TypeError as a network failure too', () => {
+    expect(isNetworkFailure(new TypeError('NetworkError when attempting to fetch resource.'))).toBe(
+      true,
+    )
+  })
+
+  it('does not treat an HTTP error (the server did answer) as a network failure', () => {
+    expect(isNetworkFailure(new Error('HTTP_401: invalid key'))).toBe(false)
+  })
+
+  it('does not treat a non-Error thrown value as a network failure', () => {
+    expect(isNetworkFailure('Failed to fetch')).toBe(false)
+  })
+})
+
+describe('resolveEffectiveHttpStatus', () => {
+  it('treats Gemini\'s 400 "Please pass a valid API key" (OpenAI-compatible endpoint) as a 401', () => {
+    const message =
+      'HTTP_400: [{"error":{"code":400,"message":"Please pass a valid API key","status":"INVALID_ARGUMENT"}}]'
+    expect(resolveEffectiveHttpStatus(message)).toBe(401)
+  })
+
+  it('treats Gemini\'s native API_KEY_INVALID reason on a 400 as a 401', () => {
+    const message =
+      'HTTP_400: {"error":{"message":"API key not valid.","details":[{"reason":"API_KEY_INVALID"}]}}'
+    expect(resolveEffectiveHttpStatus(message)).toBe(401)
+  })
+
+  it('keeps an ordinary 400 (e.g. a malformed request) as 400', () => {
+    expect(resolveEffectiveHttpStatus('HTTP_400: {"error":"max_tokens is too large"}')).toBe(400)
+  })
+
+  it('does not rewrite a non-400 status even if the body mentions an API key', () => {
+    expect(resolveEffectiveHttpStatus('HTTP_403: Please pass a valid API key')).toBe(403)
+  })
+
+  it('returns null for a message with no HTTP status', () => {
+    expect(resolveEffectiveHttpStatus('EMPTY_RESPONSE')).toBeNull()
   })
 })

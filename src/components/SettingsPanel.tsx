@@ -1,4 +1,10 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { testAiConnection } from '../lib/aiClient'
+import { describeAiError } from '../lib/describeAiError'
 import { PROVIDER_PRESETS, useSettingsStore } from '../store/settingsStore'
 
 export default function SettingsPanel() {
@@ -11,6 +17,22 @@ export default function SettingsPanel() {
   const setBaseUrl = useSettingsStore((s) => s.setBaseUrl)
   const setApiKey = useSettingsStore((s) => s.setApiKey)
   const setModel = useSettingsStore((s) => s.setModel)
+  const flavor = useSettingsStore((s) => s.flavor)
+  const [isTesting, setIsTesting] = useState(false)
+  const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null)
+
+  async function handleTestConnection() {
+    setIsTesting(true)
+    setTestResult(null)
+    try {
+      await testAiConnection({ baseUrl, apiKey, model, flavor })
+      setTestResult({ ok: true, message: t('settings.testSuccess') })
+    } catch (err) {
+      setTestResult({ ok: false, message: describeAiError(err, t) })
+    } finally {
+      setIsTesting(false)
+    }
+  }
 
   return (
     <div className="settings-panel">
@@ -45,6 +67,25 @@ export default function SettingsPanel() {
         />
       </label>
       <p className="hint">{t('settings.apiKeyHint')}</p>
+
+      <div className="connection-test">
+        <button
+          type="button"
+          className="secondary-btn"
+          onClick={handleTestConnection}
+          disabled={isTesting}
+        >
+          {isTesting ? t('settings.testing') : t('settings.testConnection')}
+        </button>
+        {testResult && (
+          <p
+            className={testResult.ok ? 'connection-test-ok' : 'error-banner'}
+            role="status"
+          >
+            {testResult.message}
+          </p>
+        )}
+      </div>
     </div>
   )
 }

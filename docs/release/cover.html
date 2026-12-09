@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wanderly cover</title>
+<style>
+  /* Gumroad cover image, rendered at 1280x720 and screenshotted. */
+  html, body { margin: 0; }
+  body {
+    width: 1280px; height: 720px; overflow: hidden; position: relative;
+    background: #faf7ec; color: #24291f;
+    font-family: 'Segoe UI', 'Yu Gothic UI', 'Microsoft YaHei', sans-serif;
+  }
+  .blob-green { position: absolute; width: 760px; height: 760px; border-radius: 50%; background: #e7efdf; right: -160px; top: -120px; }
+  .blob-warm { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: #f8e3cc; left: -120px; bottom: -150px; }
+  .text { position: absolute; left: 72px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; }
+  .leaf { width: 64px; height: 64px; color: #7a9c68; }
+  h1 { font-size: 84px; margin: 14px 0 6px; letter-spacing: -1.5px; }
+  .tag { font-size: 30px; font-weight: 600; color: #6b8c59; margin: 0 0 26px; }
+  ul { list-style: none; padding: 0; margin: 0 0 30px; font-size: 22px; line-height: 1.7; color: #4b4640; }
+  li::before { content: '🌿 '; }
+  .badges { display: flex; gap: 10px; }
+  .badge { font-size: 19px; font-weight: 700; padding: 8px 16px; border-radius: 999px; background: #7a9c68; color: #fff; }
+  .badge.light { background: #fff; color: #6b8c59; border: 2px solid #7a9c68; }
+  .shot { position: absolute; right: 56px; top: 60px; width: 600px; height: 600px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px -18px rgba(60, 60, 30, 0.35); border: 1px solid #e2dccb; background: #fffdf6; }
+  .shot img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="blob-green"></div>
+  <div class="blob-warm"></div>
+  <div class="text">
+    <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-3-7-6.5-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5C19 14.5 16 18 12 21Z" fill="currentColor"/><path d="M12 21V10" stroke="#faf7ec" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <h1>Wanderly</h1>
+    <p class="tag">AI Travel Planner</p>
+    <ul>
+      <li>Full itinerary in about a minute</li>
+      <li>Route map, budget, food &amp; pitfalls</li>
+      <li>One-click PDF · private, no account</li>
+    </ul>
+    <div class="badges">
+      <span class="badge">FREE</span>
+      <span class="badge light">English · 日本語 · 中文</span>
+    </div>
+  </div>
+  <div class="shot"><img src="../manual/images/en-result.png" alt=""></div>
+</body>
+</html>

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './i18n'

@@ -1,5 +1,8 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AiCallError, callAi } from './aiClient'
+import { AiCallError, callAi, testAiConnection } from './aiClient'
 
 function jsonResponse(status: number, body: unknown) {
   return {
@@ -151,5 +154,77 @@ describe('callAi', () => {
       AiCallError,
     )
     expect(fetch).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('testAiConnection', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const connectionParams = {
+    baseUrl: 'https://api.example.com/v1/',
+    apiKey: 'sk-test-key',
+    model: 'test-model',
+  } as const
+
+  it('resolves when the provider answers with any non-empty reply', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      jsonResponse(200, { choices: [{ message: { content: 'OK' } }] }),
+    )
+
+    await expect(
+      testAiConnection({ ...connectionParams, flavor: 'openai-compatible' }),
+    ).resolves.toBeUndefined()
+    const [url, init] = vi.mocked(fetch).mock.calls[0]
+    // The trailing slash in baseUrl must not produce a double slash.
+    expect(url).toBe('https://api.example.com/v1/chat/completions')
+    expect(JSON.parse(init?.body as string).model).toBe('test-model')
+  })
+
+  it('uses the Anthropic wire format when the flavor is anthropic', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(jsonResponse(200, { content: [{ text: 'OK' }] }))
+
+    await testAiConnection({ ...connectionParams, flavor: 'anthropic' })
+
+    const [url, init] = vi.mocked(fetch).mock.calls[0]
+    expect(url).toBe('https://api.example.com/v1/messages')
+    expect(init?.headers).toMatchObject({ 'x-api-key': 'sk-test-key' })
+  })
+
+  it('throws MISSING_API_KEY without any network request when apiKey is empty', async () => {
+    await expect(
+      testAiConnection({ ...connectionParams, apiKey: '', flavor: 'openai-compatible' }),
+    ).rejects.toThrow('MISSING_API_KEY')
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('surfaces a 401 as an HTTP_401 AiCallError', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(jsonResponse(401, { error: 'invalid key' }))
+
+    await expect(
+      testAiConnection({ ...connectionParams, flavor: 'openai-compatible' }),
+    ).rejects.toThrow(/^HTTP_401:/)
+  })
+
+  it('does not retry a transient 503 — a connection test reports the first result immediately', async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse(503, { error: 'overloaded' }))
+
+    await expect(
+      testAiConnection({ ...connectionParams, flavor: 'openai-compatible' }),
+    ).rejects.toThrow(/^HTTP_503:/)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets a network-level failure (fetch rejecting with TypeError) propagate unchanged', async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'))
+
+    await expect(
+      testAiConnection({ ...connectionParams, flavor: 'openai-compatible' }),
+    ).rejects.toBeInstanceOf(TypeError)
   })
 })

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import type { ApiFlavor } from '../store/settingsStore'
 
 export interface AiCallParams {
@@ -51,6 +54,43 @@ export async function callAi({
     }
   }
   throw lastError
+}
+
+export interface ConnectionTestParams {
+  baseUrl: string
+  apiKey: string
+  model: string
+  flavor: ApiFlavor
+}
+
+/**
+ * Sends one tiny request to check that the key, base URL, and model in Settings actually work.
+ * Unlike `callAi`, it never retries: the user is waiting on a button and wants the first real
+ * answer (including a 503 "overloaded") right away. Resolves on any successful reply; rejects
+ * with the same errors `callAi` would (AiCallError for HTTP/empty responses, TypeError from
+ * fetch for network/CORS failures), so the UI can describe them the same way.
+ */
+export async function testAiConnection({
+  baseUrl,
+  apiKey,
+  model,
+  flavor,
+}: ConnectionTestParams): Promise<void> {
+  if (!apiKey) {
+    throw new AiCallError('MISSING_API_KEY')
+  }
+  const requestParams = {
+    baseUrl,
+    apiKey,
+    model,
+    systemPrompt: 'You are a connection test. Reply with the single word OK.',
+    userPrompt: 'OK?',
+  }
+  if (flavor === 'anthropic') {
+    await callAnthropic(requestParams)
+  } else {
+    await callOpenAiCompatible(requestParams)
+  }
 }
 
 function extractStatus(err: unknown): number | null {

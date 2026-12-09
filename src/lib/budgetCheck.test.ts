@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 import { describe, expect, it } from 'vitest'
 import type { BudgetItem } from '../types/itinerary'
 import { BUDGET_OVERAGE_THRESHOLD, isBudgetOverThreshold, sumBudgetBreakdown } from './budgetCheck'

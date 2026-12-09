@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 qimeimeiqi
+
 /**
  * Maps AI request failures to user-facing, translatable messages instead of showing the
  * provider's raw HTTP response body (see `AiCallError` in `aiClient.ts`, whose message for an
@@ -19,6 +22,22 @@ export interface HttpErrorPresentation {
 export function extractHttpStatus(message: string): number | null {
   const match = message.match(/^HTTP_(\d+):/)
   return match ? Number(match[1]) : null
+}
+
+const INVALID_API_KEY_BODY_PATTERN = /valid API key|API_KEY_INVALID/i
+
+/**
+ * Like `extractHttpStatus`, but corrects providers that report a bad key with a non-401
+ * status. Google Gemini answers an invalid key with HTTP 400 ("Please pass a valid API key" /
+ * reason API_KEY_INVALID); without this the user would see a generic "unknown error" instead
+ * of "your API key is invalid" — on the very provider the onboarding card recommends.
+ */
+export function resolveEffectiveHttpStatus(message: string): number | null {
+  const status = extractHttpStatus(message)
+  if (status === 400 && INVALID_API_KEY_BODY_PATTERN.test(message)) {
+    return 401
+  }
+  return status
 }
 
 /**
@@ -61,4 +80,13 @@ export function getHttpErrorMessage(status: number | null): HttpErrorPresentatio
     messageKey: 'errors.http.unknown.message',
     actionKey: 'errors.http.unknown.action',
   }
+}
+
+/**
+ * True when the request never got an HTTP answer at all — offline, DNS failure, or the
+ * provider refusing a direct browser call via CORS. `fetch` signals all of these by rejecting
+ * with a TypeError (worded differently per browser), so the type is the reliable signal.
+ */
+export function isNetworkFailure(err: unknown): boolean {
+  return err instanceof TypeError
 }
